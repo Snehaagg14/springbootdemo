@@ -1,0 +1,92 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Result</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .result-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+
+        strong {
+            color: #34495e;
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 0 8px;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        a:nth-child(1) {
+            background: #3498db;
+            color: #fff;
+        }
+
+        a:nth-child(1):hover {
+            background: #2980b9;
+        }
+
+        a:nth-child(2) {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        a:nth-child(2):hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h2>Form Submitted Successfully!</h2>
+        <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+
+        <div class="actions">
+            <a th:href="@{/}">Go Back</a>
+            <a th:href="@{/all}">View All Submissions</a>
+        </div>
+    </div>
+</body>
+</html>
